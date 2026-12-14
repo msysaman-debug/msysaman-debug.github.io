@@ -140,8 +140,6 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 .portrait.sketching .linework{opacity:0;animation:showFinalInk .2s 11s forwards}
 @keyframes showFinalInk{to{opacity:1}}
 .portrait.sketching #shoulderLine{animation-play-state:paused}
-h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both,signatureDry 2.2s var(--start) both}
-@keyframes signatureDry{0%,18%{filter:blur(.8px) contrast(2.8) drop-shadow(.5px .3px .45px #263b56)}100%{filter:blur(0) contrast(1)}}
 }
 .freshInk{width:1254px;height:1254px;display:block;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.freshInk{display:none}}
