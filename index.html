@@ -112,7 +112,7 @@ section{perspective:1900px}
 header{background:#faf8f2}nav{mix-blend-mode:multiply}
 nav svg.autograph{height:1.42rem;stroke:none;overflow:hidden;filter:contrast(1.1)}
 nav button:hover svg,nav button[aria-expanded=true] svg{opacity:.65}
-h1{width:17%;left:16.2%;top:40%;display:grid;gap:clamp(4px,.42vw,8px);justify-items:center}
+h1{width:17%;left:16.2%;top:54%;display:grid;gap:clamp(4px,.42vw,8px);justify-items:center}
 h1 svg{display:block;overflow:hidden;width:100%}
 h1 .given{width:86%;--start:0s;--time:.42s}
 h1 .family{--start:.42s;--time:.48s}
@@ -120,7 +120,7 @@ h1 .occupation{width:53%;margin-top:4%;--start:.9s;--time:.33s}
 .linework{filter:grayscale(1) contrast(1.32)}
 #shoulderLine{transform-origin:572px 602px;transform-box:view-box}
 #hand,#string{cursor:pointer}
-@media(max-width:850px) and (orientation:portrait){h1{width:44%;gap:4px}}
+@media(max-width:850px) and (orientation:portrait){.scene{gap:2.1rem}h1{width:44%;gap:4px}}
 @media(prefers-reduced-motion:no-preference){
 h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 @keyframes letterFlow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -149,7 +149,7 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <use href="#drawing" clip-path="url(#fixedArt)" pointer-events="none"/>
 <g id="shoulderLine"><use href="#drawing" clip-path="url(#shoulderCrop)" pointer-events="none"/></g>
 <g id="hand"><use href="#drawing" clip-path="url(#wrist)" pointer-events="none"/><path d="M80 1000 Q191 999 276 1037 L189 1092" fill="none" stroke="transparent" stroke-width="100"/></g>
-<g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" d="M291 1013 Q549 925 807 837" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M320 1010 L1224 691" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
+<defs><clipPath id="behindFingers"><path clip-rule="evenodd" d="M0 0H1254V1254H0Z M865 829 Q864 812 894 808 L932 810 L970 846 L969 953 L806 957 L805 856 L821 842 L844 844 L866 838Z"/></clipPath></defs><g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" clip-path="url(#behindFingers)" d="M291 1013 Q581 913 871 813 Q1052 750.5 1233 688" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M291 1013 L1233 688" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
 </g></svg></div>
 </div><div class="face verso" inert><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
 <form action="https://api.web3forms.com/submit" method="post">
@@ -225,7 +225,8 @@ cancelAnimationFrame(frame);
 function run(time){
  const t=Math.max(0,time-now)/1000;
  const offset=t>1.9?0:amp*Math.sin(43*t)*Math.exp(-2.6*t);
- wire.setAttribute('d','M291 1013 Q'+(549+offset*.34)+' '+(925+offset)+' 807 837');
+ const tail=t>1.9?0:amp*.16*Math.sin(68*t)*Math.exp(-4.5*t);
+ wire.setAttribute('d','M291 1013 Q'+(581+offset*.24)+' '+(913+offset*.7)+' 871 813 Q'+(1052+tail*.345)+' '+(750.5+tail)+' 1233 688');
  if(t<1.9)frame=requestAnimationFrame(run)
 }
 frame=requestAnimationFrame(run)
