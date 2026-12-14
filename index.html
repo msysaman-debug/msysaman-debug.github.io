@@ -136,16 +136,16 @@ last=now;
 cancelAnimationFrame(frame);
 function run(time){
  const t=Math.max(0,time-now)/1000;
- const offset=t>1.15?0:amp*Math.sin(43*t)*Math.exp(-3.9*t);
+ const offset=t>1.9?0:amp*Math.sin(43*t)*Math.exp(-2.6*t);
  wire.setAttribute('d','M1043 736 Q'+(1272+offset*.428)+' '+(638+offset)+' 1501 540');
- if(t<1.15)frame=requestAnimationFrame(run)
+ if(t<1.9)frame=requestAnimationFrame(run)
 }
 frame=requestAnimationFrame(run)
 }
-string.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pluck(22)});
-string.addEventListener('pointermove',e=>{if(Math.abs(e.movementY)+Math.abs(e.movementX)>1)pluck(19)});
-string.addEventListener('pointerdown',()=>pluck(34));
-string.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pluck(30)}});
+string.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pluck(33)});
+string.addEventListener('pointermove',e=>{if(Math.abs(e.movementY)+Math.abs(e.movementX)>1)pluck(28)});
+string.addEventListener('pointerdown',()=>pluck(50));
+string.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pluck(45)}});
 const hand=document.querySelector('#hand');
 let handFrame=0,handLast=-1000;
 function strum(){
