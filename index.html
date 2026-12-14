@@ -150,14 +150,34 @@ contactForm.addEventListener('submit',async event=>{
  }
  sendButton.disabled=true;contactForm.querySelectorAll('[required]').forEach(el=>el.readOnly=true);
  feedback.textContent='Sending…';
+ const payload=Object.fromEntries(data.entries());
+ payload.name=[payload['First name'],payload['Last name']].map(v=>v.trim()).join(' ');
+ delete payload['First name'];delete payload['Last name'];
+ payload.email=payload.email.trim();
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),30000);
+ let confirmed=false;
  try{
-  const response=await fetch(contactForm.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
-  const result=await response.json();
-  if(!response.ok||!result.success)throw Error('Delivery failed');
-  feedback.textContent='';modal.classList.add('sent');contactForm.inert=true;thanks.hidden=false;if(page==='contact')thanks.querySelector('strong').focus({preventScroll:true});
-  contactForm.reset();
- }catch(error){feedback.textContent='Delivery unconfirmed. Please try again.'}
- finally{sendButton.disabled=false;contactForm.querySelectorAll('[required]').forEach(el=>el.readOnly=false)}
+  const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal});
+  const result=await response.json().catch(()=>null);
+  confirmed=response.ok&&result?.success===true;
+  if(!confirmed){
+   const reason=String(result?.message||'');
+   if(response.status===429)feedback.textContent='Too many attempts. Please wait a few minutes.';
+   else if(/captcha/i.test(reason))feedback.textContent='The service requires verification. Your message is still here.';
+   else if(/email.*invalid|invalid.*email/i.test(reason))feedback.textContent='Please check the email address.';
+   else if(response.status>=500)feedback.textContent='The mail service is unavailable. Your message is still here.';
+   else feedback.textContent='Message not accepted ('+response.status+'). Your draft is still here.';
+  }
+ }catch(error){
+  feedback.textContent=navigator.onLine?'No reply from the mail service. Your draft is still here.':'You’re offline. Reconnect before sending.';
+ }finally{
+  clearTimeout(timer);sendButton.disabled=false;contactForm.querySelectorAll('[required]').forEach(el=>el.readOnly=false);
+ }
+ if(!confirmed)return;
+ feedback.textContent='';modal.classList.add('sent');contactForm.inert=true;thanks.hidden=false;
+ contactForm.reset();
+ if(page==='contact')thanks.querySelector('strong').focus({preventScroll:true});
 });
 const string=document.querySelector('#string'),wire=document.querySelector('#wire');
 let frame=0,last=-1000;
