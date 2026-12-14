@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saman Montaseri | Musician</title><link id="tarIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23faf8f2%22%2F%3E%3Cpath%20d%3D%22M5%2011H27M5%2016H27M5%2021H27%22%20fill%3D%22none%22%20stroke%3D%22%231d1b18%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%204L13%2027%22%20stroke%3D%22%23923321%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%223.3%22%2F%3E%3C%2Fsvg%3E">
+<title>Saman Montaseri | Musician</title><link id="tarIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23faf8f2%22%2F%3E%3Cpath%20fill%3D%22%23201e1a%22%20d%3D%22M26.6%208.4C26.2%205%2024.7%202.1%2020.9%202.5C15.5%203%208.6%207.1%208.2%2012.1C7.8%2016.3%2013%2019.4%2016.2%2022.3Q18%2024%2016.5%2024.7C14%2025.8%208.7%2026.4%206.9%2024.7Q6%2023.7%206.6%2022.5C2.1%2025.6%205%2029.7%2010.9%2029.4C16.4%2029.1%2023.8%2027.7%2021.9%2022.5C20.7%2019.2%2012.2%2014.9%2012.6%2011.7C13%208.7%2018.3%205.8%2021.1%205.7Q23%205.6%2023.7%207.3L26%209.4Z%22%2F%3E%3C%2Fsvg%3E">
 <meta name="description" content="Saman Montaseri is a musician. His research explores music and media in Iran and its diaspora.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400&display=swap');
@@ -129,19 +129,15 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 .imprint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.043;mix-blend-mode:multiply;transform:scaleX(-1);z-index:-1}
 .imprint svg{display:block;width:61.2%;position:absolute;left:38.41%;top:7.62%;filter:grayscale(1) contrast(1.32)}
 @media(max-width:850px) and (orientation:portrait){.imprint svg{width:100%;left:0;top:0}}
-#woodWash{opacity:0;pointer-events:none;transition:opacity 1.25s ease-out;mix-blend-mode:multiply}
-.portrait.golden #woodWash{opacity:.83;transition-duration:.58s}
-#bowl{outline:none;cursor:crosshair}
-#bowl:focus-visible{stroke:#89431c;stroke-width:2;stroke-dasharray:3 9}
 #echoLines{pointer-events:none;fill:none;stroke:#734223;stroke-linecap:round}
 @media(prefers-reduced-motion:no-preference){
 }
-@media(prefers-reduced-motion:reduce){#woodWash{transition:none}#echoLines{display:none}}
+@media(prefers-reduced-motion:reduce){#echoLines{display:none}}
 .quiet *,.quiet *::before,.quiet *::after{animation-play-state:paused!important}
 
 .linework{pointer-events:none}#string,#hand{pointer-events:all}#string path{pointer-events:stroke}
 @media(max-width:850px) and (orientation:portrait){.imprint .scene{aspect-ratio:1/1.54}}@media(prefers-reduced-motion:no-preference){
-.portrait.sketching .linework,.portrait.sketching #woodWash{opacity:0;animation:showFinalInk .2s 11s forwards}
+.portrait.sketching .linework{opacity:0;animation:showFinalInk .2s 11s forwards}
 @keyframes showFinalInk{to{opacity:1}}
 .portrait.sketching #shoulderLine{animation-play-state:paused}
 h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both,signatureDry 2.2s var(--start) both}
@@ -165,24 +161,12 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both,signatureD
 <clipPath id="shoulderCrop"><path d="M160 790 L300 570 L572 555 L572 642 L324 759 L232 816Z"/></clipPath>
 
 </defs>
-<defs>
- <path id="bowlShape" d="M49 1066 C35 991 77 903 155 865 C220 833 307 830 372 884 C397 829 452 791 511 791 C565 788 604 834 607 884 L608 909 C603 987 551 1065 487 1092 C440 1110 416 1075 395 1081 C347 1103 329 1170 178 1181 L110 1152 L46 1069Z"/>
- <clipPath id="woodEdge"><use href="#bowlShape"/></clipPath>
- <mask id="keepFingers" maskUnits="userSpaceOnUse" x="0" y="760" width="660" height="465"><rect y="760" width="660" height="465" fill="white"/><path d="M0 977 L84 982 Q150 978 192 990 Q246 1020 293 1011 L302 1023 L284 1036 Q336 1021 317 1055 L287 1086 Q233 1145 157 1138 L83 1100 L0 1093Z" fill="black" stroke="black" stroke-width="10"/></mask>
- <radialGradient id="honey" cx=".37" cy=".4" r=".69"><stop stop-color="#f5cc7b" stop-opacity=".15"/><stop offset=".7" stop-color="#da9541" stop-opacity=".33"/><stop offset="1" stop-color="#a2571f" stop-opacity=".5"/></radialGradient>
- <filter id="pigment" x="-12%" y="-15%" width="124%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".017 .034" numOctaves="3" seed="14" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="15" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2.7"/></filter>
-</defs>
-<use href="#bowlShape" id="bowl" fill="transparent" tabindex="0" role="button" aria-label="Reveal the mulberry wood grain"/>
 <foreignObject x="0" y="0" width="1254" height="1254" pointer-events="none"><canvas xmlns="http://www.w3.org/1999/xhtml" class="freshInk" width="1254" height="1254" aria-hidden="true"></canvas></foreignObject><g class="linework">
 <use href="#drawing" clip-path="url(#fixedArt)" pointer-events="none"/>
 <g id="shoulderLine"><use href="#drawing" clip-path="url(#shoulderCrop)" pointer-events="none"/></g>
 <g id="hand"><use href="#drawing" clip-path="url(#wrist)" pointer-events="none"/><path d="M80 1000 Q191 999 276 1037 L189 1092" fill="none" stroke="transparent" stroke-width="100"/></g>
 <defs><clipPath id="behindFingers"><path clip-rule="evenodd" d="M0 0H1254V1254H0Z M865 829 Q864 812 894 808 L932 810 L970 846 L969 953 L806 957 L805 856 L821 842 L844 844 L866 838Z"/></clipPath></defs><g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" clip-path="url(#behindFingers)" d="M291 1013 Q581 913 871 813 Q1052 750.5 1233 688" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M291 1013 L1233 688" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
-</g><g id="echoLines" opacity="0" clip-path="url(#behindFingers)"><path stroke-width="2"/><path stroke-width="1.65" opacity=".78"/><path stroke-width="1.05" opacity=".56"/></g><g clip-path="url(#woodEdge)" mask="url(#keepFingers)" id="woodWash">
- <g filter="url(#pigment)"><use href="#bowlShape" fill="url(#honey)"/>
- <path fill="#c57c2a" opacity=".12" d="M58 992 Q79 869 216 847 Q302 840 375 890 Q502 720 601 870 Q499 799 392 948 Q187 818 58 992"/>
- <path fill="#d29939" opacity=".14" d="M107 1071 Q267 1157 393 1044 Q503 1101 605 927 Q520 1144 400 1078 Q255 1240 107 1071"/>
- <g transform="rotate(-19 340 986)" fill="none" stroke="#995119" stroke-opacity=".17" stroke-width="2.1"><path d="M-20 815 q175 -53 336 0 t394 -34"/><path d="M-20 836 q175 -49 336 0 t394 -31"/><path d="M-20 857 q175 -45 336 0 t394 -28"/><path d="M-20 878 q175 -41 336 0 t394 -25"/><path d="M-20 899 q175 -37 336 0 t394 -22"/><path d="M-20 920 q175 -33 336 0 t394 -19"/><path d="M-20 941 q175 -29 336 0 t394 -16"/><path d="M-20 962 q175 -25 336 0 t394 -13"/><path d="M-20 983 q175 -21 336 0 t394 -10"/><path d="M-20 1004 q175 -17 336 0 t394 -7"/><path d="M-20 1025 q175 -13 336 0 t394 -4"/><path d="M-20 1046 q175 -9 336 0 t394 -1"/><path d="M-20 1067 q175 -5 336 0 t394 2"/><path d="M-20 1088 q175 -1 336 0 t394 5"/><path d="M-20 1109 q175 3 336 0 t394 8"/><path d="M-20 1130 q175 7 336 0 t394 11"/><path d="M-20 1151 q175 11 336 0 t394 14"/><path d="M-20 1172 q175 15 336 0 t394 17"/></g></g></g>
+</g><g id="echoLines" opacity="0" clip-path="url(#behindFingers)"><path stroke-width="2"/><path stroke-width="1.65" opacity=".78"/><path stroke-width="1.05" opacity=".56"/></g>
 </svg></div>
 </div><div class="face verso" inert><div aria-hidden="true" class="imprint"><div class="scene"><svg viewBox="0 0 1254 1254"><use href="#drawing"/></svg></div></div><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
 <form action="https://api.web3forms.com/submit" method="post">
@@ -287,27 +271,11 @@ handFrame=requestAnimationFrame(run)
 }
 hand.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')strum()});
 hand.addEventListener('pointerdown',strum);
-function simpleMark(active){
- const lines=active?'M5 12Q16 6 27 12M5 17Q16 22 27 17M5 22H27':'M5 11H27M5 16H27M5 21H27';
- return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#faf8f2"/><path d="'+lines+'" fill="none" stroke="#1d1b18" stroke-width="2.3" stroke-linecap="round"/><path d="M22 4L13 27" stroke="#923321" stroke-linecap="round" stroke-width="3.3"/></svg>')
+function signatureS(active){
+ const paper=active?'#201e1a':'#faf8f2',ink=active?'#faf8f2':'#201e1a';
+ return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="'+paper+'"/><path fill="'+ink+'" d="M26.6 8.4C26.2 5 24.7 2.1 20.9 2.5C15.5 3 8.6 7.1 8.2 12.1C7.8 16.3 13 19.4 16.2 22.3Q18 24 16.5 24.7C14 25.8 8.7 26.4 6.9 24.7Q6 23.7 6.6 22.5C2.1 25.6 5 29.7 10.9 29.4C16.4 29.1 23.8 27.7 21.9 22.5C20.7 19.2 12.2 14.9 12.6 11.7C13 8.7 18.3 5.8 21.1 5.7Q23 5.6 23.7 7.3L26 9.4Z"/></svg>')
 }
-const portraitEl=document.querySelector('.portrait'),bowlEl=document.querySelector('#bowl');
-let goldenTimer;
-function colorBowl(on,hold=0){
- clearTimeout(goldenTimer);portraitEl.classList.toggle('golden',on);
- if(hold)goldenTimer=setTimeout(()=>colorBowl(false),hold)
-}
-function inBowl(e){
- const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(portraitEl.getScreenCTM().inverse());
- return document.getElementById('bowlShape').isPointInFill(local)
-}
-portraitEl.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')colorBowl(inBowl(e))});
-portraitEl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')colorBowl(false)});
-portraitEl.addEventListener('pointerdown',e=>{if(inBowl(e))colorBowl(true,e.pointerType==='mouse'?0:2100)});
-bowlEl.addEventListener('focus',()=>colorBowl(true,2300));
-bowlEl.addEventListener('blur',()=>colorBowl(false));
-bowlEl.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();colorBowl(true,2300)}});
-const tabIcon=document.querySelector('#tarIcon'),stillIcon=tabIcon.href,ringIcon=simpleMark(true);
+const tabIcon=document.querySelector('#tarIcon'),stillIcon=tabIcon.href,ringIcon=signatureS(true);
 const echoes=document.querySelector('#echoLines'),echoPaths=Array.from(echoes.children);
 let meter,sampleWindow,echoFrame=0,envelope=0,ringing=false;
 function showRing(on){
@@ -335,7 +303,7 @@ function drawResonance(){
 function wakeMeter(){if(!echoFrame&&soundOn&&!document.hidden&&!reduce.matches)echoFrame=requestAnimationFrame(drawResonance)}
 document.addEventListener('visibilitychange',()=>{
  document.documentElement.classList.toggle('quiet',document.hidden);
- if(document.hidden){clearResonance();colorBowl(false);marks=[]}else if(voice)wakeMeter()
+ if(document.hidden){clearResonance();marks=[]}else if(voice)wakeMeter()
 });
 
 const soundButton=document.querySelector('#sound');
