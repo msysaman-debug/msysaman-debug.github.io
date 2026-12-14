@@ -145,6 +145,14 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 }
 .freshInk{width:1254px;height:1254px;display:block;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.freshInk{display:none}}
+
+#paperInk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.writingQ,.writingQ *{cursor:crosshair!important;user-select:none}
+#shineQ{width:1254px;height:1254px;opacity:0;transition:opacity .35s;mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%));-webkit-mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%))}
+.sketching #shineQ,#tiltQ[hidden]{display:none}
+#tiltQ{font:italic 15px Georgia,serif;justify-content:center;opacity:.62}
+#tiltQ[aria-pressed=true]{opacity:1;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){#shineQ,#tiltQ{display:none}}
 </style>
 </head>
 <body>
@@ -168,7 +176,7 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <g id="hand"><use href="#drawing" clip-path="url(#wrist)" pointer-events="none"/><path d="M80 1000 Q191 999 276 1037 L189 1092" fill="none" stroke="transparent" stroke-width="100"/></g>
 <defs><clipPath id="behindFingers"><path clip-rule="evenodd" d="M0 0H1254V1254H0Z M865 829 Q864 812 894 808 L932 810 L970 846 L969 953 L806 957 L805 856 L821 842 L844 844 L866 838Z"/></clipPath></defs><g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" clip-path="url(#behindFingers)" d="M291 1013 Q581 913 871 813 Q1052 750.5 1233 688" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M291 1013 L1233 688" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
 </g><path id="firstPass" d="M600 574 C570 607 506 590 443 619" stroke="#24201d" stroke-width="2.45" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" opacity=".105" pointer-events="none" aria-hidden="true"/><g id="echoLines" opacity="0" clip-path="url(#behindFingers)"><path stroke-width="2"/><path stroke-width="1.65" opacity=".78"/><path stroke-width="1.05" opacity=".56"/></g>
-</svg></div>
+<foreignObject width="1254" height="1254" pointer-events="none" aria-hidden="true"><canvas xmlns="http://www.w3.org/1999/xhtml" width="1254" height="1254" id="shineQ"></canvas></foreignObject></svg></div>
 </div><div class="face verso" inert><div aria-hidden="true" class="imprint"><div class="scene"><svg viewBox="0 0 1254 1254"><use href="#drawing"/></svg></div></div><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
 <form action="https://api.web3forms.com/submit" method="post">
 <h2 id="contactTitle">Write to me.</h2>
@@ -183,8 +191,8 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <div class="line"><button data-back type="button">Back</button><button type="submit">Send <svg viewBox="0 0 36 26" aria-hidden="true"><path d="M2 4 Q18 2 33 3 L34 22 Q17 21 2 23 Z M3 5 L18 16 33 4 M3 22 L13 13 M23 13 L33 21"/></svg></button></div><small role="status" aria-live="polite">Via <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a></small>
 </form>
 <div id="thanks" hidden><strong tabindex="-1" role="status">Thank you.</strong><button data-back type="button">Back</button></div></div></div></div></section><canvas id="trail" aria-hidden="true"></canvas>
-<footer><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 12.5 Q4 11 5.5 11 L10 11 Q17 6 18.5 5 Q19 13 18.5 27 Q14 23 10 21 L5.5 21 Q4 21 4 19.5 Z"/><path class="waves" d="M24 11.5 Q27.5 16 24 20.5 M28.5 7.5 Q34.5 16 28.5 24.5"/><path class="mute" d="M25 12.5 L32 19.5 M32 12.5 L25 19.5"/></svg></button></footer>
-</main>
+<footer><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 12.5 Q4 11 5.5 11 L10 11 Q17 6 18.5 5 Q19 13 18.5 27 Q14 23 10 21 L5.5 21 Q4 21 4 19.5 Z"/><path class="waves" d="M24 11.5 Q27.5 16 24 20.5 M28.5 7.5 Q34.5 16 28.5 24.5"/><path class="mute" d="M25 12.5 L32 19.5 M32 12.5 L25 19.5"/></svg></button><button type="button" hidden id="tiltQ" aria-label="Tilt for ink reflections" aria-pressed="false">Tilt</button></footer>
+</main><canvas id="paperInk" aria-hidden="true"></canvas>
 
 <script>
 const modal=document.getElementById('contact');
@@ -356,6 +364,7 @@ function choosePage(next){
    modal.classList.remove('sent');thanks.hidden=true;contactForm.inert=false;feedback.innerHTML=credit;
   }
  }
+ if(!home)resetPaper();
  sheet.classList.toggle('turned',!home);
  aboutButton.setAttribute('aria-expanded',String(next==='about'));
  openContact.setAttribute('aria-expanded',String(next==='contact'));
@@ -368,7 +377,7 @@ openContact.onclick=()=>choosePage(page==='contact'?'home':'contact');
 returnButton.onclick=()=>choosePage('home');
 modal.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>choosePage('home'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page!=='home')choosePage('home')});
-if(location.hash==='#about'||location.hash==='#contact')choosePage(location.hash.slice(1));
+
 
 const canvas=document.querySelector('#trail'),ink=canvas.getContext('2d');
 let marks=[],pending=0;
@@ -399,6 +408,120 @@ window.addEventListener('pointermove',e=>{
  if(!pending)pending=requestAnimationFrame(fadeTrail)
 },{passive:true});
 // Each gesture has its own path, pace and pen lift.
+
+// A visual invitation only. Never dispatch a sound or synthesize a pointer event.
+function inviteOnce(){
+ if(reduce.matches)return;
+ setTimeout(()=>{
+  if(!document.hidden&&page==='home'&&!reduce.matches&&performance.now()-last>1900)pluck(46)
+ },2800)
+}
+const artQ=document.querySelector('.portrait'), paperQ=document.querySelector('#paperInk'), brushQ=paperQ.getContext('2d');
+let penQ=null, strokesQ=[],fadeQ=0;
+function resetPaper(){
+ const d=Math.min(devicePixelRatio||1,2);
+ paperQ.width=innerWidth*d;paperQ.height=innerHeight*d;
+ brushQ.setTransform(d,0,0,d,0,0);brushQ.lineCap='round';
+ document.body.classList.remove('writingQ');penQ=null;strokesQ=[];cancelAnimationFrame(fadeQ);fadeQ=0
+}
+resetPaper();window.addEventListener('resize',resetPaper);
+window.addEventListener('scroll',resetPaper,{passive:true});
+const silhouetteQ=new Path2D('M573 361 L639 120 Q860 -37 1020 121 L1072 315 L852 485 L661 461 L625 651 L205 824 L151 783 L362 628 L559 564 Z M0 1030 Q32 729 365 832 Q525 676 631 850 L1246 635 L1254 727 L999 837 L1050 1040 L841 1060 L758 927 L636 963 Q587 1159 412 1112 Q251 1270 31 1167Z');
+const testQ=document.createElement('canvas').getContext('2d');
+function blankQ(x,y,geo){
+ if(geo.blocks.some(b=>x>b.left-9&&x<b.right+9&&y>b.top-9&&y<b.bottom+9))return false;
+ const a=geo.art,k=1254/a.width;
+ return !testQ.isPointInPath(silhouetteQ,(x-a.left)*k,(y-a.top)*k)
+}
+function renderQ(){
+ fadeQ=0;const now=performance.now();
+ brushQ.clearRect(0,0,innerWidth,innerHeight);
+ strokesQ=strokesQ.filter(s=>now-s.end<5100);
+ let fading=false,wait=Infinity;
+ for(const s of strokesQ){
+  const left=5100-(now-s.end);
+  if(left<=1200)fading=true;else wait=Math.min(wait,left-1200);
+  brushQ.globalAlpha=Math.min(1,left/1200);
+  for(const p of s.lines){
+   brushQ.lineWidth=p.w;brushQ.strokeStyle=p.color;brushQ.beginPath();brushQ.moveTo(p.x,p.y);brushQ.lineTo(p.u,p.v);brushQ.stroke()
+  }
+ }
+ if(fading)fadeQ=requestAnimationFrame(renderQ);
+ else if(wait<Infinity)timerQ=setTimeout(refreshQ,wait+5)
+}
+let timerQ;
+function refreshQ(){clearTimeout(timerQ);if(!fadeQ)fadeQ=requestAnimationFrame(renderQ)}
+window.addEventListener('pointerdown',e=>{
+ if(page!=='home'||penQ||e.button!==0||!e.isPrimary||e.pointerType==='touch'||e.target.closest('button,a,input,textarea,form,#hand,#string,h1,nav'))return;
+ const geo={art:artQ.getBoundingClientRect(),blocks:Array.from(document.querySelectorAll('h1,nav,footer button'),n=>n.getBoundingClientRect())};
+ const x=e.clientX,y=e.clientY;
+ if(!blankQ(x,y,geo))return;
+ e.preventDefault();e.stopPropagation();
+ const s={lines:[],end:Infinity};strokesQ.push(s);if(strokesQ.length>32)strokesQ.shift();
+ penQ={id:e.pointerId,geo,x,y,s,w:.65,t:e.timeStamp};
+ document.body.setPointerCapture(e.pointerId);
+ document.body.classList.add('writingQ')
+},true);
+window.addEventListener('pointermove',e=>{
+ const p=penQ;if(!p||p.id!==e.pointerId)return;
+ const dx=e.clientX-p.x,dy=e.clientY-p.y,len=Math.hypot(dx,dy);
+ if(len<.45)return;
+ const v=len/Math.max(1,e.timeStamp-p.t),n=Math.ceil(len/2.5);
+ const w=e.pointerType==='pen'?.4+2.6*e.pressure:.52+1.9/(1+v*1.8);
+ let x=p.x,y=p.y,ok=blankQ(x,y,p.geo);
+ for(let j=1;j<=n;j++){
+  const u=p.x+dx*j/n,b=p.y+dy*j/n,next=blankQ(u,b,p.geo);
+  p.w+=(w-p.w)*.28;
+  if(ok&&next)p.s.lines.push({x,y,u,v:b,w:p.w*(.91+.18*Math.random()),color:Math.random()<.07?'#67645e':'#201f1c'});
+  x=u;y=b;ok=next
+ }
+ if(p.s.lines.length>6000)p.s.lines.splice(0,p.s.lines.length-6000);
+ p.x=x;p.y=y;p.t=e.timeStamp;refreshQ()
+});
+function endQ(e){
+ if(!penQ||(e.pointerId!=null&&e.pointerId!==penQ.id))return;
+ penQ.s.end=performance.now();penQ=null;document.body.classList.remove('writingQ');refreshQ()
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture','blur'])window.addEventListener(event,endQ);
+const tiltQ=document.querySelector('#tiltQ'),shineQ=document.querySelector('#shineQ');
+function setupTilt(density,N){
+ const sensor=window.DeviceOrientationEvent;
+ if(!sensor||!navigator.maxTouchPoints||reduce.matches)return;
+ const g=shineQ.getContext('2d'),img=g.createImageData(N,N);
+ for(let i=0;i<density.length;i++){
+  if(density[i]<135)continue;
+  const j=i*4;img.data[j]=249;img.data[j+1]=244;img.data[j+2]=229;img.data[j+3]=(density[i]-135)*2
+ }
+ g.putImageData(img,0,0);
+ let gamma,beta,active=false,off,previous=0;
+ function orient(e){
+  if(document.hidden||page!=='home'||reduce.matches||e.gamma==null||e.beta==null)return;
+  if(gamma==null){gamma=e.gamma;beta=e.beta;return}
+  const t=(e.gamma-gamma)*.85+(e.beta-beta)*.45;
+  if(Math.abs(t-previous)<.25)return;previous=t;
+  const pos=Math.max(4,Math.min(96,50+t*3.2));
+  shineQ.style.setProperty('--light',pos+'%');
+  shineQ.style.opacity=String(Math.min(.23,Math.abs(t)*.024));
+  clearTimeout(off);off=setTimeout(()=>shineQ.style.opacity='0',680)
+ }
+ function toggle(on){
+  active=on;gamma=null;previous=0;shineQ.style.opacity='0';
+  tiltQ.setAttribute('aria-pressed',String(on));
+  if(on)window.addEventListener('deviceorientation',orient);
+  else window.removeEventListener('deviceorientation',orient)
+ }
+ if(typeof sensor.requestPermission==='function'){
+  tiltQ.hidden=false;
+  tiltQ.onclick=async()=>{
+   if(active){toggle(false);return}
+   try{if(await sensor.requestPermission()==='granted'){toggle(true);return}}catch{}
+   tiltQ.textContent='Motion unavailable';tiltQ.disabled=true
+  }
+ }else toggle(true);
+ document.addEventListener('visibilitychange',()=>{gamma=null;shineQ.style.opacity='0'})
+}
+
+if(location.hash==='#about'||location.hash==='#contact')choosePage(location.hash.slice(1));
 async function drawPortrait(){
  const sheetArt=document.querySelector('.portrait');
  const layer=document.querySelector('.freshInk');
@@ -418,6 +541,7 @@ async function drawPortrait(){
   const value=128+1.32*(127-(rgba[k]*.213+rgba[k+1]*.715+rgba[k+2]*.072));
   if(value>4)density[i]=value>255?255:value;
  }
+ if(navigator.maxTouchPoints&&shineQ&&tiltQ){try{setupTilt(density,N)}catch{tiltQ.hidden=true}}
  for(let i=N+1;i<pix-N-1;i++){
   let edge=Math.max(density[i-1],density[i+1],density[i-N],density[i+N],density[i-N-1],density[i+N+1],density[i-N+1],density[i+N-1]);
   if(edge||density[i]){dark[i]=Math.max(density[i],edge);points.push(i)}
@@ -480,7 +604,7 @@ async function drawPortrait(){
  const result=ctx.createImageData(N,N),buf=result.data;
  let last=0,start=performance.now(),hiddenAt=0,frameId;
  function finish(){
-  cancelAnimationFrame(frameId);clear();
+  cancelAnimationFrame(frameId);clear();inviteOnce();
   document.removeEventListener('visibilitychange',visibility);
   sheetArt.removeEventListener('pointerdown',finish);
   sheetArt.removeEventListener('focusin',finish);
