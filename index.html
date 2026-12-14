@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saman Montaseri | Musician</title>
+<title>Saman Montaseri | Musician</title><link id="tarIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M13%2010C-1%204-4%2033%2010%2030Q16%2030%2020%2021C31%2023%2036%202%2025%202Q18%201%2013%2010Z%22%20fill%3D%22%23f5cf8b%22%20stroke%3D%22%23291c16%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6%2022%20L29%209%20M7%2024%20L29%2011%22%20stroke%3D%22%23412b21%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E">
 <meta name="description" content="Saman Montaseri is a musician. His research explores music and media in Iran and its diaspora.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400&display=swap');
@@ -129,7 +129,29 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 .finishInk{animation:finishDrawing .16s 3.14s both}
 @keyframes finishDrawing{from{opacity:0}to{opacity:1}}
 }
-</style>
+
+.verso{isolation:isolate}
+.imprint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.043;mix-blend-mode:multiply;transform:scaleX(-1);z-index:-1}
+.imprint svg{display:block;width:61.2%;position:absolute;left:38.41%;top:7.62%;filter:grayscale(1) contrast(1.32)}
+@media(max-width:850px) and (orientation:portrait){.imprint svg{width:100%;left:0;top:0}}
+#woodWash{opacity:0;pointer-events:none;transition:opacity 1.25s ease-out;mix-blend-mode:multiply}
+.portrait.golden #woodWash{opacity:.83;transition-duration:.58s}
+#bowl{outline:none;cursor:crosshair}
+#bowl:focus-visible{stroke:#89431c;stroke-width:2;stroke-dasharray:3 9}
+#echoLines{pointer-events:none;fill:none;stroke:#734223;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){
+.linework{animation:dryPortrait 3.9s 1.22s both}
+@keyframes dryPortrait{
+0%,34%{filter:grayscale(1) contrast(1.32) blur(.48px) contrast(1.9)}
+52%{filter:grayscale(1) contrast(1.32) blur(.69px) contrast(2.05)}
+100%{filter:grayscale(1) contrast(1.32) blur(0) contrast(1)}
+}
+h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both,dryLetters 2.95s var(--start) both}
+@keyframes dryLetters{0%{filter:blur(.2px) contrast(1.6)}22%{filter:blur(.58px) contrast(2.1)}100%{filter:blur(0) contrast(1)}}
+}
+@media(prefers-reduced-motion:reduce){#woodWash{transition:none}#echoLines{display:none}}
+.quiet *,.quiet *::before,.quiet *::after{animation-play-state:paused!important}
+\n.linework{pointer-events:none}#string,#hand{pointer-events:all}#string path{pointer-events:stroke}\n@media(max-width:850px) and (orientation:portrait){.imprint .scene{aspect-ratio:1/1.54}}</style>
 </head>
 <body>
 <main id="hero">
@@ -145,13 +167,26 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <clipPath id="shoulderCrop"><path d="M160 790 L300 570 L572 555 L572 642 L324 759 L232 816Z"/></clipPath>
 <mask id="inkReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><g class="pen" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" style="--t:1230ms;--d:235ms" stroke-width="92" d="M194 790 Q319 645 508 621 Q652 611 627 428 M610 574 L592 665"/><path pathLength="1" style="--t:1465ms;--d:245ms" stroke-width="85" d="M593 376 C606 429 714 445 768 445 Q868 436 879 329"/><path pathLength="1" style="--t:1710ms;--d:230ms" stroke-width="95" d="M650 169 Q783 31 937 84 L915 119 Q1080 171 1007 348"/><path pathLength="1" style="--t:1940ms;--d:220ms" stroke-width="86" d="M678 215 L745 199 L677 267 M789 237 Q824 261 873 254 M639 315 L723 330"/><path pathLength="1" style="--t:2160ms;--d:315ms" stroke-width="107" d="M53 1083 C-10 896 276 752 369 884 C456 751 600 761 608 884 M609 921 Q573 1125 399 1080 Q272 1214 143 1173"/><path pathLength="1" style="--t:2475ms;--d:240ms" stroke-width="90" d="M258 1021 L1239 681"/><path pathLength="1" style="--t:2715ms;--d:210ms" stroke-width="142" d="M56 1019 Q199 954 282 1041 L171 1082 L304 1055 L142 1114"/><path pathLength="1" style="--t:2925ms;--d:240ms" stroke-width="145" d="M876 763 L933 877 L820 867 L979 984 L843 954 L987 934 L991 1021"/></g><rect class="finishInk" width="1254" height="1254" fill="white"/></mask>
 </defs>
+<defs>
+ <path id="bowlShape" d="M49 1066 C35 991 77 903 155 865 C220 833 307 830 372 884 C397 829 452 791 511 791 C565 788 604 834 607 884 L608 909 C603 987 551 1065 487 1092 C440 1110 416 1075 395 1081 C347 1103 329 1170 178 1181 L110 1152 L46 1069Z"/>
+ <clipPath id="woodEdge"><use href="#bowlShape"/></clipPath>
+ <mask id="keepFingers" maskUnits="userSpaceOnUse" x="0" y="760" width="660" height="465"><rect y="760" width="660" height="465" fill="white"/><path d="M0 977 L84 982 Q150 978 192 990 Q246 1020 293 1011 L302 1023 L284 1036 Q336 1021 317 1055 L287 1086 Q233 1145 157 1138 L83 1100 L0 1093Z" fill="black" stroke="black" stroke-width="10"/></mask>
+ <radialGradient id="honey" cx=".37" cy=".4" r=".69"><stop stop-color="#f5cc7b" stop-opacity=".15"/><stop offset=".7" stop-color="#da9541" stop-opacity=".33"/><stop offset="1" stop-color="#a2571f" stop-opacity=".5"/></radialGradient>
+ <filter id="pigment" x="-12%" y="-15%" width="124%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".017 .034" numOctaves="3" seed="14" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="15" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2.7"/></filter>
+</defs>
+<g clip-path="url(#woodEdge)" mask="url(#keepFingers)" id="woodWash">
+ <g filter="url(#pigment)"><use href="#bowlShape" fill="url(#honey)"/>
+ <path fill="#c57c2a" opacity=".12" d="M58 992 Q79 869 216 847 Q302 840 375 890 Q502 720 601 870 Q499 799 392 948 Q187 818 58 992"/>
+ <path fill="#d29939" opacity=".14" d="M107 1071 Q267 1157 393 1044 Q503 1101 605 927 Q520 1144 400 1078 Q255 1240 107 1071"/>
+ <g transform="rotate(-19 340 986)" fill="none" stroke="#995119" stroke-opacity=".17" stroke-width="2.1"><path d="M-20 815 q175 -53 336 0 t394 -34"/><path d="M-20 836 q175 -49 336 0 t394 -31"/><path d="M-20 857 q175 -45 336 0 t394 -28"/><path d="M-20 878 q175 -41 336 0 t394 -25"/><path d="M-20 899 q175 -37 336 0 t394 -22"/><path d="M-20 920 q175 -33 336 0 t394 -19"/><path d="M-20 941 q175 -29 336 0 t394 -16"/><path d="M-20 962 q175 -25 336 0 t394 -13"/><path d="M-20 983 q175 -21 336 0 t394 -10"/><path d="M-20 1004 q175 -17 336 0 t394 -7"/><path d="M-20 1025 q175 -13 336 0 t394 -4"/><path d="M-20 1046 q175 -9 336 0 t394 -1"/><path d="M-20 1067 q175 -5 336 0 t394 2"/><path d="M-20 1088 q175 -1 336 0 t394 5"/><path d="M-20 1109 q175 3 336 0 t394 8"/><path d="M-20 1130 q175 7 336 0 t394 11"/><path d="M-20 1151 q175 11 336 0 t394 14"/><path d="M-20 1172 q175 15 336 0 t394 17"/></g></g></g>
+<use href="#bowlShape" id="bowl" fill="transparent" tabindex="0" role="button" aria-label="Reveal the mulberry wood grain"/>
 <g mask="url(#inkReveal)" class="linework">
 <use href="#drawing" clip-path="url(#fixedArt)" pointer-events="none"/>
 <g id="shoulderLine"><use href="#drawing" clip-path="url(#shoulderCrop)" pointer-events="none"/></g>
 <g id="hand"><use href="#drawing" clip-path="url(#wrist)" pointer-events="none"/><path d="M80 1000 Q191 999 276 1037 L189 1092" fill="none" stroke="transparent" stroke-width="100"/></g>
 <defs><clipPath id="behindFingers"><path clip-rule="evenodd" d="M0 0H1254V1254H0Z M865 829 Q864 812 894 808 L932 810 L970 846 L969 953 L806 957 L805 856 L821 842 L844 844 L866 838Z"/></clipPath></defs><g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" clip-path="url(#behindFingers)" d="M291 1013 Q581 913 871 813 Q1052 750.5 1233 688" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M291 1013 L1233 688" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
-</g></svg></div>
-</div><div class="face verso" inert><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
+</g><g id="echoLines" opacity="0" clip-path="url(#behindFingers)"><path stroke-width="2"/><path stroke-width="1.65" opacity=".78"/><path stroke-width="1.05" opacity=".56"/></g></svg></div>
+</div><div class="face verso" inert><div aria-hidden="true" class="imprint"><div class="scene"><svg viewBox="0 0 1254 1254"><use href="#drawing"/></svg></div></div><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
 <form action="https://api.web3forms.com/submit" method="post">
 <h2 id="contactTitle">Write to me.</h2>
 <div class="pair">
@@ -254,6 +289,57 @@ handFrame=requestAnimationFrame(run)
 }
 hand.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')strum()});
 hand.addEventListener('pointerdown',strum);
+function makeIcon(ringing){
+ const strokes=ringing?'<path d="M6 21 Q15 8 28 9 M7 23 Q18 24 29 12" fill="none" stroke="#93421c" stroke-width="1.9"/>':'<path d="M6 22 L29 9 M7 24 L29 11" stroke="#412b21" stroke-width="1.4"/>';
+ return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M13 10C-1 4-4 33 10 30Q16 30 20 21C31 23 36 2 25 2Q18 1 13 10Z" fill="#f5cf8b" stroke="#291c16" stroke-width="2.2" stroke-linejoin="round"/>'+strokes+'</svg>');
+}
+const portraitEl=document.querySelector('.portrait'),bowlEl=document.querySelector('#bowl');
+let goldenTimer;
+function colorBowl(on,hold=0){
+ clearTimeout(goldenTimer);portraitEl.classList.toggle('golden',on);
+ if(hold)goldenTimer=setTimeout(()=>colorBowl(false),hold)
+}
+function inBowl(e){
+ const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(portraitEl.getScreenCTM().inverse());
+ return document.getElementById('bowlShape').isPointInFill(local)
+}
+portraitEl.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')colorBowl(inBowl(e))});
+portraitEl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')colorBowl(false)});
+portraitEl.addEventListener('pointerdown',e=>{if(inBowl(e))colorBowl(true,e.pointerType==='mouse'?0:2100)});
+bowlEl.addEventListener('focus',()=>colorBowl(true,2300));
+bowlEl.addEventListener('blur',()=>colorBowl(false));
+bowlEl.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();colorBowl(true,2300)}});
+const tabIcon=document.querySelector('#tarIcon'),stillIcon=tabIcon.href,ringIcon=makeIcon(true);
+const echoes=document.querySelector('#echoLines'),echoPaths=Array.from(echoes.children);
+let meter,sampleWindow,echoFrame=0,envelope=0,ringing=false;
+function showRing(on){
+ if(ringing===on)return;
+ ringing=on;tabIcon.href=on?ringIcon:stillIcon
+}
+function clearResonance(){
+ cancelAnimationFrame(echoFrame);echoFrame=0;envelope=0;echoes.setAttribute('opacity','0');showRing(false)
+}
+function drawResonance(){
+ echoFrame=0;
+ if(!soundOn||!meter||document.hidden||reduce.matches){clearResonance();return}
+ meter.getFloatTimeDomainData(sampleWindow);
+ let energy=0;for(const value of sampleWindow)energy+=value*value;
+ const rms=Math.sqrt(energy/sampleWindow.length);
+ envelope=Math.max(envelope*.91,Math.min(1,Math.sqrt(rms*8)));
+ if(!voice&&envelope<.015){clearResonance();return}
+ showRing(!!voice);echoes.setAttribute('opacity',String(.82*envelope));
+ echoPaths.forEach((line,i)=>{
+ const delta=[-1,1,-1.65][i]*(5+34*envelope);
+ line.setAttribute('d','M296 1011 Q'+(581+.345*delta)+' '+(913+delta)+' 862 816');
+ });
+ echoFrame=requestAnimationFrame(drawResonance)
+}
+function wakeMeter(){if(!echoFrame&&soundOn&&!document.hidden&&!reduce.matches)echoFrame=requestAnimationFrame(drawResonance)}
+document.addEventListener('visibilitychange',()=>{
+ document.documentElement.classList.toggle('quiet',document.hidden);
+ if(document.hidden){clearResonance();colorBowl(false);marks=[]}else if(voice)wakeMeter()
+});
+
 const soundButton=document.querySelector('#sound');
 const tones=['d3','bb3','c4','d4','eb4','a4','bb4'];
 const phrase=['d4','eb4','d4','c4','bb3','c4','d4','a4','bb4','a4','d4','c4','bb3','d3'];
@@ -261,7 +347,7 @@ let audio=null,buffers={},soundOn=false,voice=null,noteAt=-1000,noteIndex=0,load
 function load(){
  if(!loading){
   const AC=window.AudioContext||window.webkitAudioContext;
-  audio=new AC();
+  audio=new AC(); meter=audio.createAnalyser();meter.fftSize=1024;sampleWindow=new Float32Array(meter.fftSize);meter.connect(audio.destination);
   loading=Promise.all(tones.map(name=>fetch('sounds/'+name+'.mp3').then(r=>r.arrayBuffer()).then(data=>new Promise((ok,fail)=>audio.decodeAudioData(data,ok,fail))).then(buffer=>{buffers[name]=buffer})));
  }
  return loading
@@ -272,8 +358,8 @@ function play(name,level=.75){
  if(voice){voice.gain.gain.setTargetAtTime(0,time,.04);voice.source.stop(time+.3)}
  const source=audio.createBufferSource(),gain=audio.createGain();
  source.buffer=buffers[name];gain.gain.value=level;
- source.connect(gain);gain.connect(audio.destination);source.start(time);
- voice={source,gain}
+ source.connect(gain);gain.connect(meter);source.start(time);
+ voice={source,gain};source.onended=()=>{if(voice?.source===source)voice=null;source.disconnect();gain.disconnect()};wakeMeter()
 }
 function note(){
  const now=performance.now();
@@ -283,7 +369,7 @@ function note(){
 soundButton.addEventListener('click',async()=>{
  soundOn=!soundOn;
  soundButton.setAttribute('aria-pressed',soundOn);
- if(!soundOn)return;
+ if(!soundOn){if(voice){voice.source.stop();voice=null}clearResonance();return;}
  try{await load();if(audio.state==='suspended')await audio.resume();play('d4',.6)}
  catch(error){soundOn=false;soundButton.setAttribute('aria-pressed',false)}
 });
