@@ -318,10 +318,10 @@ const tones=['d3','bb3','c4','d4','eb4','a4','bb4'];
 const phrase=['d4','eb4','d4','c4','bb3','c4','d4','a4','bb4','a4','d4','c4','bb3','d3'];
 let audio=null,buffers={},soundOn=false,voice=null,noteAt=-1000,noteIndex=0,loading=null,voices=[],room=null;
 // A long, dark room tail so each note keeps ringing for a few seconds.
-function hall(ctx,seconds=4.6){
+function hall(ctx,seconds=6.2){
  const rate=ctx.sampleRate,len=Math.floor(rate*seconds),ir=ctx.createBuffer(2,len,rate);
  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;
-  for(let i=0;i<len;i++){const t=i/rate;lp+=(Math.random()*2-1-lp)*(.32-.22*Math.min(1,t/seconds));d[i]=lp*Math.pow(1-i/len,2.2)*Math.exp(-t*.55)}}
+  for(let i=0;i<len;i++){const t=i/rate;lp+=(Math.random()*2-1-lp)*(.32-.22*Math.min(1,t/seconds));d[i]=lp*Math.pow(1-i/len,2.2)*Math.exp(-t*.4)}}
  return ir
 }
 function load(){
