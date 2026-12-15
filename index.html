@@ -108,6 +108,7 @@ section{perspective:1900px}
 
 header{background:#faf8f2}nav{mix-blend-mode:multiply}
 nav svg.autograph{height:1.42rem;stroke:none;overflow:hidden;filter:contrast(1.1)}
+@media(max-width:850px) and (orientation:portrait){nav svg.autograph{height:.994rem}}
 nav button:hover svg,nav button[aria-expanded=true] svg{opacity:.65}
 h1{width:17%;left:16.2%;top:54%;display:grid;gap:clamp(4px,.42vw,8px);justify-items:center}
 h1 svg{display:block;overflow:hidden;width:100%}
@@ -149,11 +150,6 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 
 #paperInk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .writingQ,.writingQ *{cursor:crosshair!important;user-select:none}
-#shineQ{opacity:0;transition:opacity .35s;mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%));-webkit-mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%))}
-.sketching~#shineQ,#tiltQ[hidden]{display:none}
-#tiltQ{font:italic 15px Georgia,serif;justify-content:center;opacity:.62}
-#tiltQ[aria-pressed=true]{opacity:1;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){#shineQ,#tiltQ{display:none}}
 </style>
 </head>
 <body>
@@ -177,7 +173,7 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <g id="hand"><use href="#drawing" clip-path="url(#wrist)" pointer-events="none"/><path d="M80 1000 Q191 999 276 1037 L189 1092" fill="none" stroke="transparent" stroke-width="100"/></g>
 <defs><clipPath id="behindFingers"><path clip-rule="evenodd" d="M0 0H1254V1254H0Z M865 829 Q864 812 894 808 L932 810 L970 846 L969 953 L806 957 L805 856 L821 842 L844 844 L866 838Z"/></clipPath></defs><g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" clip-path="url(#behindFingers)" d="M291 1013 Q581 913 871 813 Q1052 750.5 1233 688" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M291 1013 L1233 688" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
 </g><path id="firstPass" d="M600 574 C570 607 506 590 443 619" stroke="#24201d" stroke-width="2.45" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" opacity=".105" pointer-events="none" aria-hidden="true"/><g id="echoLines" opacity="0" clip-path="url(#behindFingers)"><path stroke-width="2"/><path stroke-width="1.65" opacity=".78"/><path stroke-width="1.05" opacity=".56"/></g>
-</svg><canvas class="freshInk overlayQ" width="1254" height="1254" aria-hidden="true"></canvas><canvas class="overlayQ" width="1254" height="1254" id="shineQ" aria-hidden="true"></canvas></div>
+</svg><canvas class="freshInk overlayQ" width="1254" height="1254" aria-hidden="true"></canvas></div>
 </div><div class="face verso" inert><div aria-hidden="true" class="imprint"><div class="scene"><svg viewBox="0 0 1254 1254"><use href="#drawing"/></svg></div></div><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
 <form action="https://api.web3forms.com/submit" method="post">
 <h2 id="contactTitle">Write to me.</h2>
@@ -192,7 +188,7 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <div class="line"><button data-back type="button">Back</button><button type="submit">Send <svg viewBox="0 0 36 26" aria-hidden="true"><path d="M2 4 Q18 2 33 3 L34 22 Q17 21 2 23 Z M3 5 L18 16 33 4 M3 22 L13 13 M23 13 L33 21"/></svg></button></div><small role="status" aria-live="polite">Via <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a></small>
 </form>
 <div id="thanks" hidden><strong tabindex="-1" role="status">Thank you.</strong><button data-back type="button">Back</button></div></div></div></div></section><canvas id="trail" aria-hidden="true"></canvas>
-<footer><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 12.5 Q4 11 5.5 11 L10 11 Q17 6 18.5 5 Q19 13 18.5 27 Q14 23 10 21 L5.5 21 Q4 21 4 19.5 Z"/><path class="waves" d="M24 11.5 Q27.5 16 24 20.5 M28.5 7.5 Q34.5 16 28.5 24.5"/><path class="mute" d="M25 12.5 L32 19.5 M32 12.5 L25 19.5"/></svg></button><button type="button" hidden id="tiltQ" aria-label="Tilt for ink reflections" aria-pressed="false">Tilt</button></footer>
+<footer><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 12.5 Q4 11 5.5 11 L10 11 Q17 6 18.5 5 Q19 13 18.5 27 Q14 23 10 21 L5.5 21 Q4 21 4 19.5 Z"/><path class="waves" d="M24 11.5 Q27.5 16 24 20.5 M28.5 7.5 Q34.5 16 28.5 24.5"/><path class="mute" d="M25 12.5 L32 19.5 M32 12.5 L25 19.5"/></svg></button></footer>
 </main><canvas id="paperInk" aria-hidden="true"></canvas>
 
 <script>
@@ -484,43 +480,6 @@ function endQ(e){
  penQ.s.end=performance.now();penQ=null;document.body.classList.remove('writingQ');refreshQ()
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture','blur'])window.addEventListener(event,endQ);
-const tiltQ=document.querySelector('#tiltQ'),shineQ=document.querySelector('#shineQ');
-function setupTilt(density,N){
- const sensor=window.DeviceOrientationEvent;
- if(!sensor||!navigator.maxTouchPoints||reduce.matches)return;
- const g=shineQ.getContext('2d'),img=g.createImageData(N,N);
- for(let i=0;i<density.length;i++){
-  if(density[i]<135)continue;
-  const j=i*4;img.data[j]=249;img.data[j+1]=244;img.data[j+2]=229;img.data[j+3]=(density[i]-135)*2
- }
- g.putImageData(img,0,0);
- let gamma,beta,active=false,off,previous=0;
- function orient(e){
-  if(document.hidden||page!=='home'||reduce.matches||e.gamma==null||e.beta==null)return;
-  if(gamma==null){gamma=e.gamma;beta=e.beta;return}
-  const t=(e.gamma-gamma)*.85+(e.beta-beta)*.45;
-  if(Math.abs(t-previous)<.25)return;previous=t;
-  const pos=Math.max(4,Math.min(96,50+t*3.2));
-  shineQ.style.setProperty('--light',pos+'%');
-  shineQ.style.opacity=String(Math.min(.23,Math.abs(t)*.024));
-  clearTimeout(off);off=setTimeout(()=>shineQ.style.opacity='0',680)
- }
- function toggle(on){
-  active=on;gamma=null;previous=0;shineQ.style.opacity='0';
-  tiltQ.setAttribute('aria-pressed',String(on));
-  if(on)window.addEventListener('deviceorientation',orient);
-  else window.removeEventListener('deviceorientation',orient)
- }
- if(typeof sensor.requestPermission==='function'){
-  tiltQ.hidden=false;
-  tiltQ.onclick=async()=>{
-   if(active){toggle(false);return}
-   try{if(await sensor.requestPermission()==='granted'){toggle(true);return}}catch{}
-   tiltQ.textContent='Motion unavailable';tiltQ.disabled=true
-  }
- }else toggle(true);
- document.addEventListener('visibilitychange',()=>{gamma=null;shineQ.style.opacity='0'})
-}
 
 if(location.hash==='#about'||location.hash==='#contact')choosePage(location.hash.slice(1));
 async function drawPortrait(){
@@ -542,7 +501,6 @@ async function drawPortrait(){
   const value=128+1.32*(127-(rgba[k]*.213+rgba[k+1]*.715+rgba[k+2]*.072));
   if(value>4)density[i]=value>255?255:value;
  }
- if(navigator.maxTouchPoints&&shineQ&&tiltQ){try{setupTilt(density,N)}catch{tiltQ.hidden=true}}
  for(let i=N+1;i<pix-N-1;i++){
   let edge=Math.max(density[i-1],density[i+1],density[i-N],density[i+N],density[i-N-1],density[i+N+1],density[i-N+1],density[i+N-1]);
   if(edge||density[i]){dark[i]=Math.max(density[i],edge);points.push(i)}
