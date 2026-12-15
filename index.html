@@ -130,10 +130,13 @@ h1 .family{--start:.42s;--time:.48s}
 h1 .occupation{width:53%;margin-top:4%;--start:.9s;--time:.33s}
 .linework{filter:grayscale(1) contrast(1.32) url(#penPressure)}
 .portrait.sketching #firstPass{opacity:0}
-.freshInk{filter:drop-shadow(.63px 1.12px .72px rgba(38,31,20,.16))}
+.freshInk,.inkQ{filter:drop-shadow(.63px 1.12px .72px rgba(38,31,20,.16));transition:opacity .8s}
+.linework,h1 svg{transition:opacity .8s}
+h1.inking svg{opacity:0}
+.inkQ{position:absolute;pointer-events:none;display:block}
 #shoulderLine{transform-origin:572px 602px;transform-box:view-box}
 #hand,#string{cursor:pointer}
-@media(max-width:850px) and (orientation:portrait){.scene{gap:2.1rem}h1{width:44%;gap:4px}}
+@media(max-width:850px) and (orientation:portrait){.scene{gap:2.1rem}h1{width:44%;gap:4px;position:relative}}
 @media(prefers-reduced-motion:no-preference){
 h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 @keyframes letterFlow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -153,7 +156,7 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 
 .linework{pointer-events:none}#string,#hand{pointer-events:all}#string path{pointer-events:stroke}
 @media(max-width:850px) and (orientation:portrait){.imprint .scene{aspect-ratio:1/1.54}}@media(prefers-reduced-motion:no-preference){
-.portrait.sketching .linework{opacity:0;animation:showFinalInk .2s 11s forwards}
+.portrait.sketching .linework{opacity:0;animation:showFinalInk .2s 26s forwards}
 @keyframes showFinalInk{to{opacity:1}}
 .portrait.sketching #shoulderLine{animation-play-state:paused}
 }
@@ -570,126 +573,72 @@ const sentQ=location.hash.match(/^#sketch=([\w-]+)$/);
 if(sentQ)unpackQ(sentQ[1]).then(s=>{keptQ=s;cacheQ=null;keptNote.hidden=false;refreshQ()}).catch(()=>{});
 
 if(location.hash==='#about'||location.hash==='#contact')choosePage(location.hash.slice(1));
-async function drawPortrait(){
- const sheetArt=document.querySelector('.portrait');
- const layer=document.querySelector('.freshInk');
- const trial=sheetArt.querySelector('#firstPass');
- const clear=()=>{trial.style.opacity='';trial.setAttribute('stroke-dashoffset','0');sheetArt.classList.remove('sketching');layer.remove()};
- if(reduce.matches){clear();return}
- const N=1254, pix=N*N, ctx=layer.getContext('2d');
- const source=new Image();source.src=document.querySelector('#drawing').getAttribute('href');
- await source.decode();
- if(!layer.isConnected)return;
- ctx.fillStyle='#fff';ctx.fillRect(0,0,N,N);ctx.drawImage(source,0,0);
- const rgba=ctx.getImageData(0,0,N,N).data;
- ctx.clearRect(0,0,N,N);
- const density=new Uint8Array(pix),dark=new Uint8Array(pix),points=[];
- for(let i=0;i<pix;i++){
-  const k=i*4;
-  const value=128+1.32*(127-(rgba[k]*.213+rgba[k+1]*.715+rgba[k+2]*.072));
-  if(value>4)density[i]=value>255?255:value;
+// The drawing and the name are inked by a real pen recording: a video of ink only (white = bare paper),
+// turned into transparent ink on canvases laid exactly over the portrait and the three lines of the name.
+function drawPortrait(){
+ const sheetArt=document.querySelector('.portrait'),layer=document.querySelector('.freshInk'),trial=sheetArt.querySelector('#firstPass'),title=document.querySelector('h1');
+ const nameCanvases=[];let settled=false,frameId=0,frameCb=0,startTimer=0;
+ function settle(fade){
+  if(settled)return;settled=true;
+  cancelAnimationFrame(frameId);clearTimeout(startTimer);
+  if(frameCb&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(frameCb);
+  video.pause();video.removeAttribute('src');video.load();
+  trial.style.opacity='';trial.setAttribute('stroke-dashoffset','0');
+  sheetArt.classList.remove('sketching');title.classList.remove('inking');
+  const gone=[layer,...nameCanvases];
+  if(fade){for(const c of gone)c.style.opacity='0';setTimeout(()=>gone.forEach(c=>c.remove()),900)}else gone.forEach(c=>c.remove());
+  window.removeEventListener('resize',place);document.removeEventListener('visibilitychange',visibility);
+  sheetArt.removeEventListener('pointerdown',skip);sheetArt.removeEventListener('focusin',skip);
+  inviteOnce()
  }
- for(let i=N+1;i<pix-N-1;i++){
-  let edge=Math.max(density[i-1],density[i+1],density[i-N],density[i+N],density[i-N-1],density[i+N+1],density[i-N+1],density[i+N-1]);
-  if(edge||density[i]){dark[i]=Math.max(density[i],edge);points.push(i)}
+ const video=document.createElement('video');
+ if(reduce.matches){settle(false);return}
+ const parts={drawing:{x:0,y:0,w:903,h:903},given:{x:906,y:0,w:215,h:49},family:{x:906,y:52,w:251,h:57},occupation:{x:906,y:112,w:133,h:36}};
+ title.classList.add('inking');
+ layer.width=903;layer.height=903;
+ const targets=[{part:parts.drawing,ctx:layer.getContext('2d')}];
+ for(const k of ['given','family','occupation']){
+  const c=document.createElement('canvas');c.className='inkQ';c.width=parts[k].w;c.height=parts[k].h;c.setAttribute('aria-hidden','true');
+  title.appendChild(c);nameCanvases.push(c);targets.push({part:parts[k],ctx:c.getContext('2d'),svg:title.querySelector('.'+k),canvas:c})
  }
- const order=new Float32Array(pix),distance=new Float32Array(pix).fill(1e6);
- const line=document.createElementNS('http://www.w3.org/2000/svg','path');
- let clock=820;
- function stroke(ms,d,lift=38){
-  line.setAttribute('d',d);
-  const length=line.getTotalLength(),steps=Math.ceil(length/2);
-  for(let j=0;j<=steps;j++){
-   const u=j/steps,p=line.getPointAtLength(length*u);
-   const stamp=clock+.82*ms*(u+.038*Math.sin(u*6.283));
-   const a=Math.round(p.x),b=Math.round(p.y);
-   for(let y=Math.max(0,b-17);y<=Math.min(N-1,b+17);y++){
-    const dy=(y-p.y)**2;
-    for(let x=Math.max(0,a-17);x<=Math.min(N-1,a+17);x++){
-     const i=y*N+x;
-     if(!dark[i])continue;
-     const dd=dy+(x-p.x)**2;
-     if(dd<distance[i]){distance[i]=dd;order[i]=stamp}
-    }
+ function place(){
+  const h=title.getBoundingClientRect();
+  for(const t of targets)if(t.svg){const r=t.svg.getBoundingClientRect();Object.assign(t.canvas.style,{left:(r.left-h.left)+'px',top:(r.top-h.top)+'px',width:r.width+'px',height:r.height+'px'})}
+ }
+ place();window.addEventListener('resize',place);
+ const work=document.createElement('canvas');work.width=1160;work.height=904;
+ const wctx=work.getContext('2d',{willReadFrequently:true});
+ for(const t of targets)t.img=t.ctx.createImageData(t.part.w,t.part.h);
+ function paint(){
+  wctx.drawImage(video,0,0,1160,904);
+  for(const t of targets){
+   const {x,y,w,h}=t.part,src=wctx.getImageData(x,y,w,h).data,out=t.img.data;
+   for(let i=0;i<src.length;i+=4){
+    const v=src[i];  // grey level: 255 is bare paper, darker is more ink
+    out[i]=26;out[i+1]=24;out[i+2]=21;out[i+3]=v>247?0:Math.min(255,(251-v)*1.03)
    }
+   t.ctx.putImageData(t.img,0,0)
   }
-  clock+=(ms+lift)*.82
  }
- stroke(350,'M660 166 C745 68 942 49 914 111');
- stroke(340,'M875 112 C1002 129 1069 272 1007 342',78);
- stroke(145,'M742 202 Q715 229 680 211');
- stroke(165,'M796 233 Q817 258 870 252',65);
- stroke(156,'M733 224 Q677 249 679 265');
- stroke(125,'M651 316 Q680 303 715 329',86);
- stroke(368,'M878 329 C848 454 788 456 682 428 Q585 417 603 383');
- stroke(242,'M620 418 Q654 444 601 583 L588 656',20);
- const attempt=clock;
- clock+=495;
- stroke(375,'M605 569 C549 667 375 569 197 792',90);
- stroke(401,'M47 1076 C13 925 233 757 373 889',10);
- stroke(276,'M371 897 C411 781 576 729 610 886');
- stroke(320,'M605 905 C600 1027 493 1140 404 1081',14);
- stroke(228,'M404 1081 C358 1095 339 1168 174 1185',66);
- stroke(202,'M72 992 Q117 963 230 1000 L269 1014 Q320 1000 287 1029');
- stroke(130,'M185 1003 C228 1040 272 1041 308 1032 Q337 1028 301 1066');
- stroke(130,'M188 1065 Q263 1096 301 1064 Q278 1118 166 1105');
- stroke(143,'M276 1096 Q238 1174 83 1096 L138 1155',60);
- stroke(333,'M270 1014 L1236 672',25);
- stroke(302,'M1235 693 L312 1035',25);
- stroke(260,'M294 1012 L1233 688',25);
- stroke(216,'M308 1045 L823 859',56);
- stroke(98,'M850 812 Q818 734 884 794');
- stroke(150,'M1025 1009 C940 939 1020 803 892 810 Q835 829 926 858');
- stroke(126,'M946 881 C919 850 804 818 824 863 L919 919');
- stroke(122,'M880 904 Q798 849 803 900 L884 961');
- stroke(140,'M849 940 C778 888 784 989 917 1012 L914 1027');
- const frets=[550,566,588,613,633,653,680,703,730,757,784,815,845,874,901,926,956,988,1026,1060,1100,1137,1177];
- for(const x of frets){
-  const y=1121-.362*x;
-  stroke(29,'M'+x+' '+(y-4)+' l11 46',14)
+ function loop(){
+  if(settled)return;
+  paint();
+  if(video.ended){settle(true);return}
+  if(video.requestVideoFrameCallback)frameCb=video.requestVideoFrameCallback(loop);else frameId=requestAnimationFrame(loop)
  }
- const result=ctx.createImageData(N,N),buf=result.data;
- let last=0,start=performance.now(),hiddenAt=0,frameId;
- function finish(){
-  cancelAnimationFrame(frameId);clear();inviteOnce();
-  document.removeEventListener('visibilitychange',visibility);
-  sheetArt.removeEventListener('pointerdown',finish);
-  sheetArt.removeEventListener('focusin',finish);
- }
- function visibility(){
-  if(document.hidden){hiddenAt=performance.now();cancelAnimationFrame(frameId)}
-  else{if(hiddenAt)start+=performance.now()-hiddenAt;hiddenAt=0;frameId=requestAnimationFrame(draw)}
- }
- function draw(time){
-  const t=time-start;
-  if(t>clock+1750||reduce.matches||!layer.isConnected){finish();return}
-  frameId=requestAnimationFrame(draw);
-  if(t-last<22)return;
-  last=t;
-  const elapsed=t-attempt;
-  if(elapsed>=0&&trial.style.opacity!=='0.105'){
-   const travel=Math.min(1,elapsed/238);
-   trial.setAttribute('stroke-dashoffset',String((1-travel)**1.4));
-   const fade=Math.max(0,Math.min(1,(elapsed-380)/435));
-   trial.style.opacity=fade===1?'0.105':String(.78-.675*fade*fade*(3-2*fade))
-  }
-  for(let n=0;n<points.length;n++){
-   const i=points[n],age=t-(order[i]||clock);
-   if(age<0)continue;
-   const j=i*4;
-   const wet=Math.max(0,1-age/1650),pool=wet*wet*(3-2*wet);
-   const amount=density[i]+(dark[i]-density[i])*.86*pool;
-   buf[j]=11*pool;buf[j+1]=39*pool;buf[j+2]=66*pool;
-   buf[j+3]=Math.min(1,age/32)*amount
-  }
-  ctx.putImageData(result,0,0)
- }
+ function skip(){settle(true)}
+ function visibility(){if(document.hidden)video.pause();else if(!settled)video.play().catch(()=>settle(false))}
+ video.muted=true;video.defaultMuted=true;video.playsInline=true;
+ video.setAttribute('muted','');video.setAttribute('playsinline','');video.preload='auto';
+ video.addEventListener('ended',()=>{paint();settle(true)});
+ video.addEventListener('error',()=>settle(false));
+ startTimer=setTimeout(()=>{if(video.currentTime<.05)settle(false)},6000);  // never leave the page blank
  document.addEventListener('visibilitychange',visibility);
- sheetArt.addEventListener('pointerdown',finish);
- sheetArt.addEventListener('focusin',finish);
- if(document.hidden)hiddenAt=performance.now();else frameId=requestAnimationFrame(draw)
+ sheetArt.addEventListener('pointerdown',skip);sheetArt.addEventListener('focusin',skip);
+ video.src=video.canPlayType('video/mp4; codecs="avc1.42E01E"')?'ink.mp4':'ink.webm';
+ video.play().then(()=>{if(video.requestVideoFrameCallback)frameCb=video.requestVideoFrameCallback(loop);else frameId=requestAnimationFrame(loop)}).catch(()=>settle(false))
 }
-drawPortrait().catch(()=>{document.querySelector('.portrait').classList.remove('sketching');document.querySelector('.freshInk')?.remove()});
+try{drawPortrait()}catch(e){document.querySelector('.portrait').classList.remove('sketching');document.querySelector('h1').classList.remove('inking');document.querySelector('.freshInk')?.remove()}
 </script>
 </body>
 </html>
