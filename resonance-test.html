@@ -328,7 +328,7 @@ function load(){
  if(!loading){
   const AC=window.AudioContext||window.webkitAudioContext;
   audio=new AC(); meter=audio.createAnalyser();meter.fftSize=1024;sampleWindow=new Float32Array(meter.fftSize);meter.connect(audio.destination);
-  const verb=audio.createConvolver(),wet=audio.createGain();verb.buffer=hall(audio);wet.gain.value=1;verb.connect(wet);wet.connect(meter);room=verb;
+  const verb=audio.createConvolver(),wet=audio.createGain();verb.buffer=hall(audio);wet.gain.value=1.45;verb.connect(wet);wet.connect(meter);room=verb;
   loading=Promise.all(tones.map(name=>fetch('sounds/'+name+'.mp3').then(r=>r.arrayBuffer()).then(data=>new Promise((ok,fail)=>audio.decodeAudioData(data,ok,fail))).then(buffer=>{buffers[name]=buffer})));
  }
  return loading
