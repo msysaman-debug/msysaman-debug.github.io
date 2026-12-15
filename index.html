@@ -143,13 +143,14 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 @keyframes showFinalInk{to{opacity:1}}
 .portrait.sketching #shoulderLine{animation-play-state:paused}
 }
-.freshInk{width:1254px;height:1254px;display:block;pointer-events:none}
+.overlayQ{position:absolute;left:38.41%;top:7.62%;width:61.2%;height:auto;aspect-ratio:1;display:block;pointer-events:none}
+@media(max-width:850px) and (orientation:portrait){.overlayQ{left:0;top:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.freshInk{display:none}}
 
 #paperInk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .writingQ,.writingQ *{cursor:crosshair!important;user-select:none}
-#shineQ{width:1254px;height:1254px;opacity:0;transition:opacity .35s;mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%));-webkit-mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%))}
-.sketching #shineQ,#tiltQ[hidden]{display:none}
+#shineQ{opacity:0;transition:opacity .35s;mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%));-webkit-mask-image:linear-gradient(118deg,transparent calc(var(--light,50%) - 14%),black var(--light,50%),transparent calc(var(--light,50%) + 14%))}
+.sketching~#shineQ,#tiltQ[hidden]{display:none}
 #tiltQ{font:italic 15px Georgia,serif;justify-content:center;opacity:.62}
 #tiltQ[aria-pressed=true]{opacity:1;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){#shineQ,#tiltQ{display:none}}
@@ -170,13 +171,13 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <clipPath id="shoulderCrop"><path d="M160 790 L300 570 L572 555 L572 642 L324 759 L232 816Z"/></clipPath>
 
 </defs>
-<foreignObject x="0" y="0" width="1254" height="1254" pointer-events="none"><canvas xmlns="http://www.w3.org/1999/xhtml" class="freshInk" width="1254" height="1254" aria-hidden="true"></canvas></foreignObject><g class="linework">
+<g class="linework">
 <use href="#drawing" clip-path="url(#fixedArt)" pointer-events="none"/>
 <g id="shoulderLine"><use href="#drawing" clip-path="url(#shoulderCrop)" pointer-events="none"/></g>
 <g id="hand"><use href="#drawing" clip-path="url(#wrist)" pointer-events="none"/><path d="M80 1000 Q191 999 276 1037 L189 1092" fill="none" stroke="transparent" stroke-width="100"/></g>
 <defs><clipPath id="behindFingers"><path clip-rule="evenodd" d="M0 0H1254V1254H0Z M865 829 Q864 812 894 808 L932 810 L970 846 L969 953 L806 957 L805 856 L821 842 L844 844 L866 838Z"/></clipPath></defs><g id="string" role="button" tabindex="0" aria-label="Pluck the tar string"><path id="wire" pathLength="1" clip-path="url(#behindFingers)" d="M291 1013 Q581 913 871 813 Q1052 750.5 1233 688" fill="none" stroke="#211d17" stroke-width="1.3" stroke-linecap="round"/><path d="M291 1013 L1233 688" stroke="transparent" stroke-width="44" vector-effect="non-scaling-stroke"/></g>
 </g><path id="firstPass" d="M600 574 C570 607 506 590 443 619" stroke="#24201d" stroke-width="2.45" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" opacity=".105" pointer-events="none" aria-hidden="true"/><g id="echoLines" opacity="0" clip-path="url(#behindFingers)"><path stroke-width="2"/><path stroke-width="1.65" opacity=".78"/><path stroke-width="1.05" opacity=".56"/></g>
-<foreignObject width="1254" height="1254" pointer-events="none" aria-hidden="true"><canvas xmlns="http://www.w3.org/1999/xhtml" width="1254" height="1254" id="shineQ"></canvas></foreignObject></svg></div>
+</svg><canvas class="freshInk overlayQ" width="1254" height="1254" aria-hidden="true"></canvas><canvas class="overlayQ" width="1254" height="1254" id="shineQ" aria-hidden="true"></canvas></div>
 </div><div class="face verso" inert><div aria-hidden="true" class="imprint"><div class="scene"><svg viewBox="0 0 1254 1254"><use href="#drawing"/></svg></div></div><article id="biography" aria-label="About Saman Montaseri"><p>Saman Montaseri is a musicologist and a tar performer.</p><p>His academic research sits at the intersection of music and media, exploring how sound organizes affect, authority, and belonging across Iranian and diasporic contexts.</p><button id="return">Back</button></article><div id="contact" hidden aria-labelledby="contactTitle">
 <form action="https://api.web3forms.com/submit" method="post">
 <h2 id="contactTitle">Write to me.</h2>
