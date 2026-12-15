@@ -367,6 +367,8 @@ function note(){
 }
 soundButton.addEventListener('click',async()=>{
  soundOn=!soundOn;
+ // iPhones mute web audio when the silent switch is on; asking for a music session lets the tar be heard
+ if(soundOn&&navigator.audioSession)try{navigator.audioSession.type='playback'}catch{}
  soundButton.setAttribute('aria-pressed',soundOn);
  if(!soundOn){for(const v of voices){try{v.gain.gain.setTargetAtTime(0,audio.currentTime,.15);v.source.stop(audio.currentTime+.6)}catch{}}voices=[];voice=null;return;}
  try{await load();if(audio.state==='suspended')await audio.resume();play('d4',.6)}
