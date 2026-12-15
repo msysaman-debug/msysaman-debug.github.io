@@ -315,11 +315,19 @@ document.addEventListener('visibilitychange',()=>{
 const soundButton=document.querySelector('#sound');
 const tones=['d3','bb3','c4','d4','eb4','a4','bb4'];
 const phrase=['d4','eb4','d4','c4','bb3','c4','d4','a4','bb4','a4','d4','c4','bb3','d3'];
-let audio=null,buffers={},soundOn=false,voice=null,noteAt=-1000,noteIndex=0,loading=null;
+let audio=null,buffers={},soundOn=false,voice=null,noteAt=-1000,noteIndex=0,loading=null,voices=[],room=null;
+// A long, dark room tail so each note keeps ringing for a few seconds.
+function hall(ctx,seconds=6.2){
+ const rate=ctx.sampleRate,len=Math.floor(rate*seconds),ir=ctx.createBuffer(2,len,rate);
+ for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;
+  for(let i=0;i<len;i++){const t=i/rate;lp+=(Math.random()*2-1-lp)*(.32-.22*Math.min(1,t/seconds));d[i]=lp*Math.pow(1-i/len,2.2)*Math.exp(-t*.4)}}
+ return ir
+}
 function load(){
  if(!loading){
   const AC=window.AudioContext||window.webkitAudioContext;
   audio=new AC(); meter=audio.createAnalyser();meter.fftSize=1024;sampleWindow=new Float32Array(meter.fftSize);meter.connect(audio.destination);
+  const verb=audio.createConvolver(),wet=audio.createGain();verb.buffer=hall(audio);wet.gain.value=1.45;verb.connect(wet);wet.connect(meter);room=verb;
   loading=Promise.all(tones.map(name=>fetch('sounds/'+name+'.mp3').then(r=>r.arrayBuffer()).then(data=>new Promise((ok,fail)=>audio.decodeAudioData(data,ok,fail))).then(buffer=>{buffers[name]=buffer})));
  }
  return loading
@@ -327,11 +335,13 @@ function load(){
 function play(name,level=.75){
  if(!soundOn||!audio||!buffers[name])return;
  const time=audio.currentTime;
- if(voice){voice.gain.gain.setTargetAtTime(0,time,.04);voice.source.stop(time+.3)}
+ voices=voices.filter(v=>!v.done);
+ while(voices.length>=5){const old=voices.shift();old.gain.gain.setTargetAtTime(0,time,.25);old.source.stop(time+1.2)}
  const source=audio.createBufferSource(),gain=audio.createGain();
  source.buffer=buffers[name];gain.gain.value=level;
- source.connect(gain);gain.connect(meter);source.start(time);
- voice={source,gain};source.onended=()=>{if(voice?.source===source)voice=null;source.disconnect();gain.disconnect()};wakeMeter()
+ source.connect(gain);gain.connect(meter);gain.connect(room);source.start(time);
+ const v={source,gain,done:false};voices.push(v);voice=v;
+ source.onended=()=>{v.done=true;if(voice===v)voice=null;source.disconnect();setTimeout(()=>gain.disconnect(),5000)};wakeMeter()
 }
 function note(){
  const now=performance.now();
@@ -341,7 +351,7 @@ function note(){
 soundButton.addEventListener('click',async()=>{
  soundOn=!soundOn;
  soundButton.setAttribute('aria-pressed',soundOn);
- if(!soundOn){if(voice){voice.source.stop();voice=null}clearResonance();return;}
+ if(!soundOn){for(const v of voices){try{v.gain.gain.setTargetAtTime(0,audio.currentTime,.15);v.source.stop(audio.currentTime+.6)}catch{}}voices=[];voice=null;return;}
  try{await load();if(audio.state==='suspended')await audio.resume();play('d4',.6)}
  catch(error){soundOn=false;soundButton.setAttribute('aria-pressed',false)}
 });
