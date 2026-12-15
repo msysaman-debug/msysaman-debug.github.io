@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saman Montaseri | Musician</title><link id="tarIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23faf8f2%22%2F%3E%3Cpath%20fill%3D%22%23201e1a%22%20d%3D%22M26.6%208.4C26.2%205%2024.7%202.1%2020.9%202.5C15.5%203%208.6%207.1%208.2%2012.1C7.8%2016.3%2013%2019.4%2016.2%2022.3Q18%2024%2016.5%2024.7C14%2025.8%208.7%2026.4%206.9%2024.7Q6%2023.7%206.6%2022.5C2.1%2025.6%205%2029.7%2010.9%2029.4C16.4%2029.1%2023.8%2027.7%2021.9%2022.5C20.7%2019.2%2012.2%2014.9%2012.6%2011.7C13%208.7%2018.3%205.8%2021.1%205.7Q23%205.6%2023.7%207.3L26%209.4Z%22%2F%3E%3C%2Fsvg%3E">
-<meta name="description" content="Saman Montaseri is a musician. His research explores music and media in Iran and its diaspora.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saman Montaseri">
+<meta property="og:title" content="Saman Montaseri | Musician">
+<meta property="og:url" content="https://samanmontaseri.com/">
+<meta property="og:image" content="https://samanmontaseri.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A line drawing of Saman Montaseri playing the tar.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400&display=swap');
 
@@ -85,6 +93,11 @@ nav svg{display:block;height:1.505rem;width:auto;fill:none;stroke:currentColor;s
 
 #hand path{pointer-events:stroke}
 footer button{display:flex;align-items:center;min-height:44px;min-width:44px;color:#191818}
+footer [hidden]{display:none!important}
+#keepQ,#keptNote{font:400 1.4rem/1 Caveat,'Bradley Hand',cursive;gap:.5rem;opacity:.78;transition:opacity .2s}
+#keepQ:hover,#keepQ:focus-visible,#keptNote:hover,#keptNote:focus-visible{opacity:1;color:#882f29;text-decoration:none}
+#keepQ svg{height:1.3rem;transform:rotate(-7deg)}
+#keepQ:disabled{cursor:default}
 footer svg{height:1.55rem;width:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 #sound .waves{display:none}#sound[aria-pressed=true] .waves{display:inline}#sound[aria-pressed=true] .mute{display:none}
 #sound:hover,#sound:focus-visible{color:#882f29;text-decoration:none}
@@ -188,7 +201,7 @@ h1 svg{animation:letterFlow var(--time) ease-in-out var(--start) both}
 <div class="line"><button data-back type="button">Back</button><button type="submit">Send <svg viewBox="0 0 36 26" aria-hidden="true"><path d="M2 4 Q18 2 33 3 L34 22 Q17 21 2 23 Z M3 5 L18 16 33 4 M3 22 L13 13 M23 13 L33 21"/></svg></button></div><small role="status" aria-live="polite">Via <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a></small>
 </form>
 <div id="thanks" hidden><strong tabindex="-1" role="status">Thank you.</strong><button data-back type="button">Back</button></div></div></div></div></section><canvas id="trail" aria-hidden="true"></canvas>
-<footer><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 12.5 Q4 11 5.5 11 L10 11 Q17 6 18.5 5 Q19 13 18.5 27 Q14 23 10 21 L5.5 21 Q4 21 4 19.5 Z"/><path class="waves" d="M24 11.5 Q27.5 16 24 20.5 M28.5 7.5 Q34.5 16 28.5 24.5"/><path class="mute" d="M25 12.5 L32 19.5 M32 12.5 L25 19.5"/></svg></button></footer>
+<footer><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 12.5 Q4 11 5.5 11 L10 11 Q17 6 18.5 5 Q19 13 18.5 27 Q14 23 10 21 L5.5 21 Q4 21 4 19.5 Z"/><path class="waves" d="M24 11.5 Q27.5 16 24 20.5 M28.5 7.5 Q34.5 16 28.5 24.5"/><path class="mute" d="M25 12.5 L32 19.5 M32 12.5 L25 19.5"/></svg></button><button type="button" id="keepQ" hidden><span>Send this sketch to Saman</span><svg viewBox="0 0 36 26" aria-hidden="true"><path d="M2 4 Q18 2 33 3 L34 22 Q17 21 2 23 Z M3 5 L18 16 33 4 M3 22 L13 13 M23 13 L33 21"/></svg></button><button type="button" id="keptNote" hidden>A sketch left for you · clear</button></footer>
 </main><canvas id="paperInk" aria-hidden="true"></canvas>
 
 <script>
@@ -371,7 +384,7 @@ function choosePage(next){
    modal.classList.remove('sent');thanks.hidden=true;contactForm.inert=false;feedback.innerHTML=credit;
   }
  }
- if(!home)resetPaper();
+ if(!home)resetPaper();else if(keptQ)requestAnimationFrame(refreshQ);
  sheet.classList.toggle('turned',!home);
  aboutButton.setAttribute('aria-expanded',String(next==='about'));
  openContact.setAttribute('aria-expanded',String(next==='contact'));
@@ -429,7 +442,8 @@ function resetPaper(){
  const d=Math.min(devicePixelRatio||1,2);
  paperQ.width=innerWidth*d;paperQ.height=innerHeight*d;
  brushQ.setTransform(d,0,0,d,0,0);brushQ.lineCap='round';
- document.body.classList.remove('writingQ');penQ=null;strokesQ=[];cancelAnimationFrame(fadeQ);fadeQ=0
+ document.body.classList.remove('writingQ');penQ=null;strokesQ=[];cancelAnimationFrame(fadeQ);fadeQ=0;cacheQ=null;
+ if(keptQ||showQ)requestAnimationFrame(()=>refreshQ())
 }
 resetPaper();window.addEventListener('resize',resetPaper);
 window.addEventListener('scroll',resetPaper,{passive:true});
@@ -440,6 +454,11 @@ function blankQ(x,y,geo){
  const a=geo.art,k=1254/a.width;
  return !testQ.isPointInPath(silhouetteQ,(x-a.left)*k,(y-a.top)*k)
 }
+function inkQ(lines){
+ for(const p of lines){
+  brushQ.lineWidth=p.w;brushQ.strokeStyle=p.color;brushQ.beginPath();brushQ.moveTo(p.x,p.y);brushQ.lineTo(p.u,p.v);brushQ.stroke()
+ }
+}
 function renderQ(){
  fadeQ=0;const now=performance.now();
  brushQ.clearRect(0,0,innerWidth,innerHeight);
@@ -449,10 +468,9 @@ function renderQ(){
   const left=5100-(now-s.end);
   if(left<=1200)fading=true;else wait=Math.min(wait,left-1200);
   brushQ.globalAlpha=Math.min(1,left/1200);
-  for(const p of s.lines){
-   brushQ.lineWidth=p.w;brushQ.strokeStyle=p.color;brushQ.beginPath();brushQ.moveTo(p.x,p.y);brushQ.lineTo(p.u,p.v);brushQ.stroke()
-  }
+  inkQ(s.lines)
  }
+ if(page==='home'&&(keptQ||(showQ&&sketchQ.length))){if(!cacheQ)cacheQ=linesFor(keptQ||sketchQ);brushQ.globalAlpha=keptQ?1:.5;inkQ(cacheQ)}
  if(fading)fadeQ=requestAnimationFrame(renderQ);
  else if(wait<Infinity)timerQ=setTimeout(refreshQ,wait+5)
 }
@@ -465,7 +483,7 @@ window.addEventListener('pointerdown',e=>{
  if(!blankQ(x,y,geo))return;
  e.preventDefault();e.stopPropagation();
  const s={lines:[],end:Infinity};strokesQ.push(s);if(strokesQ.length>32)strokesQ.shift();
- penQ={id:e.pointerId,geo,x,y,s,w:.65,t:e.timeStamp};
+ penQ={id:e.pointerId,geo,x,y,s,w:.65,t:e.timeStamp,rec:[...toUnits(x,y,geo),13]};
  document.body.setPointerCapture(e.pointerId);
  document.body.classList.add('writingQ')
 },true);
@@ -483,13 +501,73 @@ window.addEventListener('pointermove',e=>{
   x=u;y=b;ok=next
  }
  if(p.s.lines.length>6000)p.s.lines.splice(0,p.s.lines.length-6000);
- p.x=x;p.y=y;p.t=e.timeStamp;refreshQ()
+ p.x=x;p.y=y;p.t=e.timeStamp;refreshQ();
+ if(p.rec.length<9000)p.rec.push(...toUnits(x,y,p.geo),Math.round(p.w*20))
 });
 function endQ(e){
  if(!penQ||(e.pointerId!=null&&e.pointerId!==penQ.id))return;
+ if(penQ.rec.length>=6&&!keptQ&&sizeQ()<30000){sketchQ.push(penQ.rec);offerQ()}
  penQ.s.end=performance.now();penQ=null;document.body.classList.remove('writingQ');refreshQ()
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture','blur'])window.addEventListener(event,endQ);
+
+// A visitor's sketch can be sent as a keepsake. Strokes are kept in portrait units and mailed as a link that redraws them here.
+var sketchQ=[],keptQ=null,showQ=false,cacheQ=null;
+const keepQ=document.querySelector('#keepQ'),keepLabel=keepQ.querySelector('span'),keptNote=document.querySelector('#keptNote');
+function geoQ(){return {art:artQ.getBoundingClientRect(),blocks:Array.from(document.querySelectorAll('h1,nav,footer button:not([hidden])'),n=>n.getBoundingClientRect())}}
+function toUnits(x,y,geo){const a=geo.art,k=1254/a.width;return [Math.round((x-a.left)*k),Math.round((y-a.top)*k)]}
+function linesFor(strokes){
+ const geo=geoQ(),a=geo.art,k=a.width/1254,out=[];
+ for(const pts of strokes){
+  for(let i=3;i<pts.length;i+=3){
+   const x0=a.left+pts[i-3]*k,y0=a.top+pts[i-2]*k,x1=a.left+pts[i]*k,y1=a.top+pts[i+1]*k,w=pts[i+2]/20;
+   const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/2.5));
+   let x=x0,y=y0,ok=blankQ(x,y,geo);
+   for(let j=1;j<=n;j++){
+    const u=x0+(x1-x0)*j/n,b=y0+(y1-y0)*j/n,next=blankQ(u,b,geo);
+    if(ok&&next)out.push({x,y,u,v:b,w:w*(.91+.18*Math.random()),color:Math.random()<.07?'#67645e':'#201f1c'});
+    x=u;y=b;ok=next
+   }
+  }
+ }
+ return out
+}
+function sizeQ(){return sketchQ.reduce((n,s)=>n+s.length,0)}
+function offerQ(){if(keptQ)return;keepLabel.textContent='Send this sketch to Saman';keepQ.disabled=false;keepQ.hidden=false}
+function previewQ(on){if(showQ===on)return;showQ=on;cacheQ=null;refreshQ()}
+keepQ.addEventListener('pointerenter',()=>previewQ(true));keepQ.addEventListener('pointerleave',()=>previewQ(false));
+keepQ.addEventListener('focus',()=>previewQ(true));keepQ.addEventListener('blur',()=>previewQ(false));
+async function streamQ(bytes,T){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer())}
+async function packQ(strokes){
+ const flat=strokes.map(s=>s.map((v,i)=>i<3?v:v-s[i-3]));
+ let bytes=new TextEncoder().encode(JSON.stringify(flat)),mode='j';
+ if(window.CompressionStream){bytes=await streamQ(bytes,CompressionStream);mode='z'}
+ let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+ return mode+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+}
+async function unpackQ(text){
+ const bin=atob(text.slice(1).replace(/-/g,'+').replace(/_/g,'/'));
+ let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+ if(text[0]==='z')bytes=await streamQ(bytes,DecompressionStream);
+ const flat=JSON.parse(new TextDecoder().decode(bytes));
+ if(!Array.isArray(flat)||flat.length>400)throw 0;
+ return flat.map(s=>{if(!Array.isArray(s)||s.length>20000||s.some(v=>typeof v!=='number'||!isFinite(v)))throw 0;const out=s.slice(0,3);for(let i=3;i<s.length;i++)out.push(out[i-3]+s[i]);return out})
+}
+keepQ.onclick=async()=>{
+ if(keepQ.disabled||!sketchQ.length)return;
+ keepQ.disabled=true;keepLabel.textContent='Sending…';
+ try{
+  const link=location.origin+location.pathname+'#sketch='+await packQ(sketchQ);
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:contactForm.elements.access_key.value,subject:'A sketch left for you on samanmontaseri.com',from_name:'samanmontaseri.com',message:'A visitor drew on your page and left this sketch for you.\n\nOpen it here to see it drawn around your portrait:\n'+link})});
+  const res=await r.json().catch(()=>null);
+  if(!r.ok||res?.success!==true)throw 0;
+  sketchQ=[];showQ=false;cacheQ=null;refreshQ();keepLabel.textContent='Sent. Thank you.';
+  setTimeout(()=>{if(!sketchQ.length)keepQ.hidden=true;keepQ.disabled=false},2600)
+ }catch{keepLabel.textContent='Not sent. Try again?';keepQ.disabled=false}
+};
+keptNote.onclick=()=>{keptQ=null;cacheQ=null;keptNote.hidden=true;history.replaceState(null,'',location.pathname);refreshQ()};
+const sentQ=location.hash.match(/^#sketch=([\w-]+)$/);
+if(sentQ)unpackQ(sentQ[1]).then(s=>{keptQ=s;cacheQ=null;keptNote.hidden=false;refreshQ()}).catch(()=>{});
 
 if(location.hash==='#about'||location.hash==='#contact')choosePage(location.hash.slice(1));
 async function drawPortrait(){
